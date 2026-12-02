@@ -1,4 +1,3 @@
-
 import matplotlib.pyplot as plt
 
 def display_quantization_table(voltages, quantized_levels, binary_codes):
@@ -74,6 +73,7 @@ def display_quantization_table(voltages, quantized_levels, binary_codes):
     plt.tight_layout()
     plt.show()
 
+
 def plot_quantization(voltages, quantized_levels, binary_codes):
 
     # Representative voltage values
@@ -119,12 +119,22 @@ def plot_quantization(voltages, quantized_levels, binary_codes):
 
     # Display quantization levels
     for i in range(len(samples)):
+
+        # Position level numbers
+        if i == len(samples) - 1:
+            offset = (-10, 0)
+            alignment = 'right'
+        else:
+            offset = (10, 0)
+            alignment = 'left'
+
         plt.annotate(
-            f"Level {quantized_levels[i]}",
+            f"{quantized_levels[i]}",
             (samples[i], quantized_voltages[i]),
             textcoords="offset points",
-            xytext=(0, 10),
-            ha='center'
+            xytext=offset,
+            ha=alignment,
+            va='center'
         )
 
     plt.tight_layout()
